@@ -7,6 +7,20 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Plus+Jakarta+Sans:wght@200;400;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bronze: '#c5a059',
+                        obsidian: '#0a0a0a',
+                        stone: '#f8f7f4',
+                        'warm-grey': '#e5e2db',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         :root {
             --bronze: #c5a059;
@@ -153,7 +167,7 @@
                 <div class="w-8 h-8 lg:w-10 lg:h-10 border border-bronze flex items-center justify-center rotate-45 group-hover:rotate-0 transition-transform duration-500">
                     <span class="text-[8px] lg:text-[10px] -rotate-45 group-hover:rotate-0 transition-transform font-bold text-bronze">SGK</span>
                 </div>
-                <span id="logo-text" class="text-lg lg:text-xl font-extrabold tracking-tighter text-stone/90 transition-colors duration-500">
+                <span id="logo-text" class="text-lg lg:text-xl font-extrabold tracking-tighter text-stone transition-colors duration-500">
                     Infrastructure <span class="font-light italic text-bronze">& Atelier</span>
                 </span>
             </div>
@@ -167,21 +181,23 @@
                 <button onclick="navigateTo('contact')" class="px-6 py-2 border border-bronze text-[9px] uppercase tracking-[0.4em] font-bold text-bronze hover:bg-bronze hover:text-white transition-all">Book Visit</button>
             </div>
 
-            <button class="lg:hidden text-stone/90" id="mobile-menu-btn">
+            <button class="lg:hidden text-stone" id="mobile-menu-btn">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
     </nav>
 
     <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="hidden fixed inset-0 bg-stone z-[60] p-8 lg:p-12 flex flex-col justify-center items-center space-y-8">
-        <button class="absolute top-8 right-8 text-obsidian" id="close-menu"><i data-lucide="x" class="w-8 h-8"></i></button>
-        <button onclick="navigateTo('home')" class="text-3xl lg:text-4xl font-serif italic text-obsidian">Living</button>
-        <button onclick="navigateTo('about')" class="text-3xl lg:text-4xl font-serif italic text-obsidian">Heritage</button>
-        <button onclick="navigateTo('services')" class="text-3xl lg:text-4xl font-serif italic text-obsidian">Studios</button>
-        <button onclick="navigateTo('projects')" class="text-3xl lg:text-4xl font-serif italic text-obsidian">Portfolio</button>
-        <button onclick="navigateTo('blog')" class="text-3xl lg:text-4xl font-serif italic text-obsidian">Journal</button>
-        <button onclick="navigateTo('contact')" class="text-3xl lg:text-4xl font-serif italic text-bronze">Book Visit</button>
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-stone z-[100] p-8 lg:p-12 flex flex-col justify-center items-center space-y-8 overflow-y-auto">
+        <button class="absolute top-8 right-8 text-obsidian p-2" id="close-menu"><i data-lucide="x" class="w-8 h-8"></i></button>
+        <div class="flex flex-col items-center space-y-6 lg:space-y-8 w-full">
+            <button onclick="navigateTo('home')" class="text-3xl lg:text-4xl font-serif italic text-obsidian hover:text-bronze transition-colors">Living</button>
+            <button onclick="navigateTo('about')" class="text-3xl lg:text-4xl font-serif italic text-obsidian hover:text-bronze transition-colors">Heritage</button>
+            <button onclick="navigateTo('services')" class="text-3xl lg:text-4xl font-serif italic text-obsidian hover:text-bronze transition-colors">Studios</button>
+            <button onclick="navigateTo('projects')" class="text-3xl lg:text-4xl font-serif italic text-obsidian hover:text-bronze transition-colors">Portfolio</button>
+            <button onclick="navigateTo('blog')" class="text-3xl lg:text-4xl font-serif italic text-obsidian hover:text-bronze transition-colors">Journal</button>
+            <button onclick="navigateTo('contact')" class="text-3xl lg:text-4xl font-serif italic text-bronze border border-bronze px-8 py-3 hover:bg-bronze hover:text-white transition-all">Book Visit</button>
+        </div>
     </div>
 
     <main id="main-content">
@@ -200,10 +216,10 @@
                 <div class="container mx-auto px-6 lg:px-16 relative z-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-32">
                     <div class="max-w-2xl lg:w-1/2 text-center lg:text-left">
                         <span class="text-bronze uppercase tracking-[0.8em] text-[9px] lg:text-[10px] font-black mb-8 lg:mb-10 block reveal active">Structural Curation • Est. 2008</span>
-                        <h1 class="text-5xl md:text-7xl lg:text-[7vw] leading-[0.9] lg:leading-[0.85] font-extrabold text-stone/90 mb-8 lg:mb-10 reveal active" style="transition-delay: 0.2s">
+                        <h1 class="text-5xl md:text-7xl lg:text-[7vw] leading-[0.9] lg:leading-[0.85] font-extrabold text-stone mb-8 lg:mb-10 reveal active" style="transition-delay: 0.2s">
                             The Fine <br> <span class="font-serif italic font-light text-stone/40">Art of</span> <br> Foundation.
                         </h1>
-                        <p class="text-stone/40 text-xs lg:text-sm max-w-sm mx-auto lg:mx-0 leading-loose uppercase tracking-[0.2em] mb-10 lg:mb-12 reveal active" style="transition-delay: 0.4s">
+                        <p class="text-stone/60 text-xs lg:text-sm max-w-sm mx-auto lg:mx-0 leading-loose uppercase tracking-[0.2em] mb-10 lg:mb-12 reveal active" style="transition-delay: 0.4s">
                             Crafting massive infrastructure with the soul of a master interior designer.
                         </p>
                     </div>
@@ -214,7 +230,7 @@
                             <div class="absolute -top-6 -right-6 lg:-top-12 lg:-right-12 w-24 h-24 lg:w-48 lg:h-48 border border-bronze/30"></div>
                             <div class="absolute -bottom-6 -left-6 lg:-bottom-12 lg:-left-12 p-6 lg:p-8 bg-bronze text-obsidian w-48 lg:w-64">
                                 <span class="text-[8px] lg:text-[9px] font-black uppercase tracking-widest block mb-2">Current Concept</span>
-                                <h3 class="text-lg lg:text-xl font-serif italic">Structural Minimalism</h3>
+                                <h3 class="text-lg lg:text-xl font-serif italic text-obsidian">Structural Minimalism</h3>
                             </div>
                         </div>
                     </div>
@@ -255,18 +271,18 @@
                     <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
                         <div class="reveal">
                             <span class="text-bronze uppercase tracking-[0.8em] text-[9px] lg:text-[10px] font-black mb-8 block">The Material Atelier</span>
-                            <h2 class="text-5xl lg:text-8xl font-serif italic text-stone/90 mb-10 lg:mb-12">Concrete <br> Meets <span class="text-bronze">Marble.</span></h2>
-                            <p class="text-stone/40 text-base lg:text-lg leading-loose mb-10 lg:mb-12 max-w-md">
+                            <h2 class="text-5xl lg:text-8xl font-serif italic text-stone mb-10 lg:mb-12">Concrete <br> Meets <span class="text-bronze">Marble.</span></h2>
+                            <p class="text-stone/90 text-base lg:text-lg leading-loose mb-10 lg:mb-12 max-md">
                                 Our design philosophy treats the heavy-lifting of civil engineering with the same tactile reverence as a marble-clad foyer. It is a dialogue between raw strength and refined elegance.
                             </p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                                 <div class="group cursor-pointer">
                                     <h4 class="text-bronze text-[9px] lg:text-[10px] font-black uppercase mb-4">Tactility</h4>
-                                    <p class="text-stone/60 text-xs uppercase tracking-widest leading-relaxed">Sourcing rare stones and industrial alloys for a unique structural signature.</p>
+                                    <p class="text-stone/80 text-xs uppercase tracking-widest leading-relaxed">Sourcing rare stones and industrial alloys for a unique structural signature.</p>
                                 </div>
                                 <div class="group cursor-pointer">
                                     <h4 class="text-bronze text-[9px] lg:text-[10px] font-black uppercase mb-4">Precision</h4>
-                                    <p class="text-stone/60 text-xs uppercase tracking-widest leading-relaxed">Centimeter-perfect execution across kilometer-long spans.</p>
+                                    <p class="text-stone/80 text-xs uppercase tracking-widest leading-relaxed">Centimeter-perfect execution across kilometer-long spans.</p>
                                 </div>
                             </div>
                         </div>
@@ -294,7 +310,7 @@
                             <h3 class="text-3xl lg:text-4xl font-serif italic mb-6">The Blueprint</h3>
                             <p class="text-obsidian/40 text-[10px] uppercase tracking-[0.2em] leading-loose">The molecular start: architectural skeletons dictating interior flow.</p>
                         </div>
-                        <div class="lg:w-1/3 p-8 lg:p-12 bg-obsidian text-stone/90 border-b lg:border-b-0 lg:border-r border-obsidian/5 reveal" style="transition-delay: 0.2s">
+                        <div class="lg:w-1/3 p-8 lg:p-12 bg-obsidian text-stone border-b lg:border-b-0 lg:border-r border-obsidian/5 reveal" style="transition-delay: 0.2s">
                             <span class="text-bronze text-[9px] lg:text-[10px] font-black uppercase mb-6 block">02 / Engineering</span>
                             <h3 class="text-3xl lg:text-4xl font-serif italic mb-6">The Skeleton</h3>
                             <p class="text-stone/40 text-[10px] uppercase tracking-[0.2em] leading-loose">Structural integrity through proprietary construction methods.</p>
@@ -308,7 +324,7 @@
                 </div>
             </section>
 
-            <!-- WHY CHOOSE US (NEW) -->
+            <!-- WHY CHOOSE US -->
             <section class="py-20 lg:py-40 bg-stone/50">
                 <div class="container mx-auto px-6 lg:px-16">
                     <div class="flex flex-col lg:flex-row items-start gap-16 lg:gap-32">
@@ -354,7 +370,7 @@
                 </div>
             </section>
 
-            <!-- TESTIMONIALS (NEW) -->
+            <!-- TESTIMONIALS -->
             <section class="py-20 lg:py-40 bg-white">
                 <div class="container mx-auto px-6 lg:px-16 text-center mb-24">
                     <span class="text-bronze uppercase tracking-[0.8em] text-[10px] font-black mb-8 block">Endorsements</span>
@@ -390,67 +406,67 @@
         </section>
 
         <!-- ABOUT SECTION -->
-        <section id="about" class="page-section hidden-section py-20 lg:py-40 bg-white">
+        <section id="about" class="page-section hidden-section py-20 lg:py-40 bg-obsidian">
             <div class="container mx-auto px-6 lg:px-16">
                 <div class="flex flex-col lg:flex-row gap-16 lg:gap-32 mb-20 lg:mb-40">
                     <div class="lg:w-2/5">
                         <div class="lg:sticky lg:top-40 reveal active">
                             <span class="text-bronze uppercase tracking-[0.8em] text-[10px] font-black mb-8 block">The Narrative</span>
-                            <h2 class="text-5xl lg:text-7xl font-serif italic mb-10 lg:mb-12 leading-tight">Heritage of <br> Precision.</h2>
-                            <p class="text-obsidian/60 text-base lg:text-lg leading-loose mb-10">
-                                SGK Infrastructure was founded not just as a construction firm, but as an architectural atelier. Every highway is a brushstroke.
+                            <h2 class="text-5xl lg:text-7xl font-serif italic mb-10 lg:mb-12 leading-tight text-stone">Heritage of <br> <span class="text-bronze">Precision.</span></h2>
+                            <p class="text-stone/90 text-base lg:text-lg leading-loose mb-10">
+                                SGK Infrastructure was founded not just as a construction firm, but as an architectural atelier. We view every highway as a brushstroke and every bridge as a functional sculpture.
                             </p>
                         </div>
                     </div>
                     <div class="lg:w-3/5 space-y-20 lg:space-y-32">
                         <div class="reveal">
-                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200" class="w-full aspect-[4/5] object-cover rounded-sm grayscale shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200" class="w-full aspect-[4/5] object-cover rounded-sm grayscale shadow-2xl opacity-80">
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 reveal">
-                            <div class="aspect-square bg-stone p-8 lg:p-12 flex flex-col justify-end shadow-sm">
-                                <h5 class="text-xl lg:text-2xl font-serif mb-4">Macro Vision</h5>
-                                <p class="text-[10px] uppercase tracking-widest text-obsidian/40 leading-relaxed">Infrastructure at the speed of tomorrow.</p>
+                            <div class="aspect-square bg-white/5 border border-white/10 p-8 lg:p-12 flex flex-col justify-end shadow-sm">
+                                <h5 class="text-xl lg:text-2xl font-serif mb-4 text-stone italic">Macro Vision</h5>
+                                <p class="text-[10px] uppercase tracking-widest text-stone/80 leading-relaxed">Infrastructure at the scale and speed of tomorrow.</p>
                             </div>
-                            <div class="aspect-square bg-obsidian text-stone/90 p-8 lg:p-12 flex flex-col justify-end shadow-xl">
+                            <div class="aspect-square bg-white/10 border border-white/20 text-stone p-8 lg:p-12 flex flex-col justify-end shadow-xl">
                                 <h5 class="text-xl lg:text-2xl font-serif mb-4 text-bronze italic">Micro Detail</h5>
-                                <p class="text-stone/40 text-[10px] uppercase tracking-widest leading-relaxed">Interiors with a heavy structural heartbeat.</p>
+                                <p class="text-stone/80 text-[10px] uppercase tracking-widest leading-relaxed">Interiors with a heavy structural heartbeat and refined finish.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- TEAM (NEW) -->
-                <div class="py-20 lg:py-40 border-t border-obsidian/5">
+                <!-- TEAM -->
+                <div class="py-20 lg:py-40 border-t border-white/10">
                     <div class="text-center mb-24 reveal">
                         <span class="text-bronze uppercase tracking-[0.8em] text-[10px] font-black mb-8 block">The Artisans</span>
-                        <h2 class="text-5xl lg:text-7xl font-serif italic text-obsidian">Master Builders.</h2>
+                        <h2 class="text-5xl lg:text-7xl font-serif italic text-stone">Master Builders.</h2>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 lg:gap-20">
                         <div class="team-card reveal group">
-                            <div class="aspect-[3/4] bg-stone mb-10 overflow-hidden shadow-lg">
+                            <div class="aspect-[3/4] bg-stone mb-10 overflow-hidden shadow-lg border border-white/10">
                                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
                             </div>
                             <div class="text-center">
-                                <h4 class="text-xl font-bold uppercase tracking-tighter text-obsidian group-hover:text-bronze transition-colors">S.G. Kapoor</h4>
-                                <p class="text-[9px] uppercase tracking-widest font-black text-obsidian/30 mt-2">Principal Architect & Founder</p>
+                                <h4 class="text-xl font-bold uppercase tracking-tighter text-stone group-hover:text-bronze transition-colors">S.G. Kapoor</h4>
+                                <p class="text-[9px] uppercase tracking-widest font-black text-stone/60 mt-2">Principal Architect & Founder</p>
                             </div>
                         </div>
                         <div class="team-card reveal group" style="transition-delay: 0.2s">
-                            <div class="aspect-[3/4] bg-stone mb-10 overflow-hidden shadow-lg">
+                            <div class="aspect-[3/4] bg-stone mb-10 overflow-hidden shadow-lg border border-white/10">
                                 <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
                             </div>
                             <div class="text-center">
-                                <h4 class="text-xl font-bold uppercase tracking-tighter text-obsidian group-hover:text-bronze transition-colors">Elena Thorne</h4>
-                                <p class="text-[9px] uppercase tracking-widest font-black text-obsidian/30 mt-2">Director of Curation</p>
+                                <h4 class="text-xl font-bold uppercase tracking-tighter text-stone group-hover:text-bronze transition-colors">Elena Thorne</h4>
+                                <p class="text-[9px] uppercase tracking-widest font-black text-stone/60 mt-2">Director of Curation</p>
                             </div>
                         </div>
                         <div class="team-card reveal group" style="transition-delay: 0.4s">
-                            <div class="aspect-[3/4] bg-stone mb-10 overflow-hidden shadow-lg">
+                            <div class="aspect-[3/4] bg-stone mb-10 overflow-hidden shadow-lg border border-white/10">
                                 <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover">
                             </div>
                             <div class="text-center">
-                                <h4 class="text-xl font-bold uppercase tracking-tighter text-obsidian group-hover:text-bronze transition-colors">Marcus J.</h4>
-                                <p class="text-[9px] uppercase tracking-widest font-black text-obsidian/30 mt-2">Chief Structural Engineer</p>
+                                <h4 class="text-xl font-bold uppercase tracking-tighter text-stone group-hover:text-bronze transition-colors">Marcus J.</h4>
+                                <p class="text-[9px] uppercase tracking-widest font-black text-stone/60 mt-2">Chief Structural Engineer</p>
                             </div>
                         </div>
                     </div>
@@ -469,18 +485,18 @@
                 <div class="grid lg:grid-cols-2 gap-px bg-obsidian/5">
                     <div class="bg-stone p-10 lg:p-20 text-left hover:bg-white transition-all duration-500 reveal">
                         <i data-lucide="navigation-2" class="text-bronze mb-8 lg:mb-12 w-10 h-10 lg:w-12 lg:h-12"></i>
-                        <h3 class="text-3xl lg:text-4xl font-bold uppercase tracking-tighter mb-8">Infrastructure <br> Engineering</h3>
-                        <p class="text-sm text-obsidian/40 leading-loose mb-8 lg:mb-12 max-w-sm">Providing the skeletal strength for national development.</p>
-                        <ul class="space-y-4 text-[9px] lg:text-[10px] uppercase tracking-widest font-black">
+                        <h3 class="text-3xl lg:text-4xl font-bold uppercase tracking-tighter mb-8 text-obsidian">Infrastructure <br> Engineering</h3>
+                        <p class="text-sm text-obsidian/60 leading-loose mb-8 lg:mb-12 max-w-sm">Providing the skeletal strength for national development.</p>
+                        <ul class="space-y-4 text-[9px] lg:text-[10px] uppercase tracking-widest font-black text-obsidian">
                             <li class="flex items-center"><span class="w-2 h-2 bg-bronze mr-4"></span> Highway Expansion</li>
                             <li class="flex items-center"><span class="w-2 h-2 bg-bronze mr-4"></span> Bridge Engineering</li>
                         </ul>
                     </div>
-                    <div class="bg-stone p-10 lg:p-20 text-left hover:bg-obsidian hover:text-stone/90 transition-all duration-500 group reveal" style="transition-delay: 0.2s">
+                    <div class="bg-stone p-10 lg:p-20 text-left hover:bg-obsidian transition-all duration-500 group reveal" style="transition-delay: 0.2s">
                         <i data-lucide="pentagon" class="text-bronze mb-8 lg:mb-12 w-10 h-10 lg:w-12 lg:h-12"></i>
                         <h3 class="text-3xl lg:text-4xl font-bold uppercase tracking-tighter mb-8 text-bronze">Interior <br> Curation</h3>
-                        <p class="text-sm text-obsidian/40 group-hover:text-stone/40 leading-loose mb-8 lg:mb-12 max-w-sm">Bespoke residential interiors treated as fine art.</p>
-                        <ul class="space-y-4 text-[9px] lg:text-[10px] uppercase tracking-widest font-black text-obsidian group-hover:text-white transition-colors">
+                        <p class="text-sm text-obsidian/60 group-hover:text-stone/80 leading-loose mb-8 lg:mb-12 max-w-sm">Bespoke residential interiors treated as fine art.</p>
+                        <ul class="space-y-4 text-[9px] lg:text-[10px] uppercase tracking-widest font-black text-obsidian group-hover:text-stone transition-colors">
                             <li class="flex items-center"><span class="w-2 h-2 bg-bronze mr-4"></span> Bespoke Residences</li>
                             <li class="flex items-center"><span class="w-2 h-2 bg-bronze mr-4"></span> Material Sourcing</li>
                         </ul>
@@ -495,7 +511,7 @@
                 <div class="flex flex-col lg:flex-row justify-between items-end mb-20 lg:mb-32 reveal">
                     <div>
                         <span class="text-bronze uppercase tracking-[0.8em] text-[10px] font-black mb-8 block">Selected Works</span>
-                        <h2 class="text-6xl lg:text-7xl font-serif italic leading-tight">Showroom <br> Gallery</h2>
+                        <h2 class="text-6xl lg:text-7xl font-serif italic leading-tight text-obsidian">Showroom <br> Gallery</h2>
                     </div>
                 </div>
 
@@ -505,33 +521,33 @@
                             <img src="https://images.unsplash.com/photo-1545139224-79b1219a7ec9?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover">
                         </div>
                         <span class="text-[9px] uppercase tracking-widest text-bronze font-black block mb-2 px-2">Highways</span>
-                        <h4 class="text-2xl lg:text-3xl font-serif italic px-2">NH-44 Bypass</h4>
+                        <h4 class="text-2xl lg:text-3xl font-serif italic px-2 text-obsidian">NH-44 Bypass</h4>
                     </div>
                     <div class="showroom-card reveal shadow-lg" style="transition-delay: 0.2s">
                         <div class="aspect-[3/4] overflow-hidden rounded-sm mb-6 lg:mb-8">
                             <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover">
                         </div>
                         <span class="text-[9px] uppercase tracking-widest text-bronze font-black block mb-2 px-2">Interiors</span>
-                        <h4 class="text-2xl lg:text-3xl font-serif italic px-2">Obsidian Suite</h4>
+                        <h4 class="text-2xl lg:text-3xl font-serif italic px-2 text-obsidian">Obsidian Suite</h4>
                     </div>
                     <div class="showroom-card reveal shadow-lg" style="transition-delay: 0.4s">
                         <div class="aspect-[3/4] overflow-hidden rounded-sm mb-6 lg:mb-8">
                             <img src="https://images.unsplash.com/photo-1449156003053-c30670b96835?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover">
                         </div>
                         <span class="text-[9px] uppercase tracking-widest text-bronze font-black block mb-2 px-2">Bridges</span>
-                        <h4 class="text-2xl lg:text-3xl font-serif italic px-2">Yamuna Link</h4>
+                        <h4 class="text-2xl lg:text-3xl font-serif italic px-2 text-obsidian">Yamuna Link</h4>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- JOURNAL SECTION (Blog - NEW DESIGN) -->
+        <!-- JOURNAL SECTION -->
         <section id="blog" class="page-section hidden-section py-20 lg:py-40 bg-stone/30">
             <div class="container mx-auto px-6 lg:px-16">
                 <div class="text-center mb-24 reveal">
                     <span class="text-bronze uppercase tracking-[0.8em] text-[10px] font-black mb-8 block">Intellect</span>
                     <h2 class="text-6xl lg:text-8xl font-serif italic text-obsidian">The Journal.</h2>
-                    <p class="text-obsidian/30 text-xs uppercase tracking-widest mt-8">Structural dialogue & aesthetic notes.</p>
+                    <p class="text-obsidian/40 text-xs uppercase tracking-widest mt-8">Structural dialogue & aesthetic notes.</p>
                 </div>
                 
                 <div class="grid grid-cols-1 gap-24">
@@ -543,10 +559,10 @@
                         <div class="lg:w-1/2">
                             <span class="text-bronze text-[9px] font-black uppercase tracking-widest mb-4 block">Vol. 01 / Materiality</span>
                             <h3 class="text-4xl lg:text-5xl font-serif italic text-obsidian mb-6">The Alchemy of Raw Concrete and Brushed Bronze.</h3>
-                            <p class="text-obsidian/60 text-sm leading-loose mb-10 max-w-lg">How structural aggregates provide warmth when curated with conscious aesthetic intent.</p>
+                            <p class="text-obsidian/70 text-sm leading-loose mb-10 max-w-lg">How structural aggregates provide warmth when curated with conscious aesthetic intent.</p>
                             <button class="group flex items-center space-x-4">
                                 <span class="w-12 h-[1px] bg-bronze group-hover:w-20 transition-all"></span>
-                                <span class="text-[9px] uppercase tracking-[0.4em] font-black">Read Analysis</span>
+                                <span class="text-[9px] uppercase tracking-[0.4em] font-black text-obsidian">Read Analysis</span>
                             </button>
                         </div>
                     </div>
@@ -558,10 +574,10 @@
                         <div class="lg:w-1/2">
                             <span class="text-bronze text-[9px] font-black uppercase tracking-widest mb-4 block">Vol. 02 / Urbanism</span>
                             <h3 class="text-4xl lg:text-5xl font-serif italic text-obsidian mb-6">Designing for Resilience: The Modern Flyover.</h3>
-                            <p class="text-obsidian/60 text-sm leading-loose mb-10 max-w-lg">Infrastructure as urban sculpture. The transition from utility to civic landmark status.</p>
+                            <p class="text-obsidian/70 text-sm leading-loose mb-10 max-w-lg">Infrastructure as urban sculpture. The transition from utility to civic landmark status.</p>
                             <button class="group flex items-center space-x-4">
                                 <span class="w-12 h-[1px] bg-bronze group-hover:w-20 transition-all"></span>
-                                <span class="text-[9px] uppercase tracking-[0.4em] font-black">Read Analysis</span>
+                                <span class="text-[9px] uppercase tracking-[0.4em] font-black text-obsidian">Read Analysis</span>
                             </button>
                         </div>
                     </div>
@@ -570,7 +586,7 @@
         </section>
 
         <!-- CONTACT SECTION -->
-        <section id="contact" class="page-section hidden-section py-20 lg:py-40 bg-obsidian text-stone/90">
+        <section id="contact" class="page-section hidden-section py-20 lg:py-40 bg-obsidian text-stone">
             <div class="container mx-auto px-6 lg:px-16">
                 <div class="grid lg:grid-cols-2 gap-16 lg:gap-32">
                     <div class="reveal">
@@ -579,25 +595,25 @@
                         <div class="space-y-12 lg:space-y-16 mt-12 lg:mt-20">
                             <div>
                                 <h5 class="text-bronze uppercase tracking-widest text-[9px] font-black mb-4">Location</h5>
-                                <p class="text-stone/40 text-xl lg:text-2xl font-light">The Heritage Tower, 12th Floor, <br>Gurgaon District, India</p>
+                                <p class="text-stone/60 text-xl lg:text-2xl font-light">The Heritage Tower, 12th Floor, <br>Gurgaon District, India</p>
                             </div>
                             <div>
                                 <h5 class="text-bronze uppercase tracking-widest text-[9px] font-black mb-4">Communication</h5>
-                                <p class="text-stone/40 text-xl lg:text-2xl font-light">+91 0124 5060 7080</p>
-                                <p class="text-stone/40 text-xl lg:text-2xl font-light mt-2">concierge@sgkinfra.com</p>
+                                <p class="text-stone/60 text-xl lg:text-2xl font-light">+91 0124 5060 7080</p>
+                                <p class="text-stone/60 text-xl lg:text-2xl font-light mt-2">concierge@sgkinfra.com</p>
                             </div>
                         </div>
                     </div>
                     <div class="bg-stone p-8 lg:p-20 reveal text-obsidian rounded-sm" style="transition-delay: 0.2s">
-                        <h3 class="text-3xl lg:text-4xl font-serif italic mb-10 lg:mb-12">Project Brief</h3>
+                        <h3 class="text-3xl lg:text-4xl font-serif italic mb-10 lg:mb-12 text-obsidian">Project Brief</h3>
                         <form class="space-y-8 lg:space-y-10" onsubmit="return false">
                             <div class="group border-b border-obsidian/10 pb-4 focus-within:border-bronze transition-colors">
                                 <label class="text-[9px] uppercase tracking-widest font-black text-obsidian/40">Full Identity</label>
-                                <input type="text" class="w-full bg-transparent text-lg lg:text-xl font-light outline-none mt-2" placeholder="Mr. / Ms. Identity">
+                                <input type="text" class="w-full bg-transparent text-lg lg:text-xl font-light outline-none mt-2 text-obsidian" placeholder="Mr. / Ms. Identity">
                             </div>
                             <div class="group border-b border-obsidian/10 pb-4 focus-within:border-bronze transition-colors">
                                 <label class="text-[9px] uppercase tracking-widest font-black text-obsidian/40">Scale of Work</label>
-                                <select class="w-full bg-transparent text-lg lg:text-xl font-light outline-none mt-2 appearance-none">
+                                <select class="w-full bg-transparent text-lg lg:text-xl font-light outline-none mt-2 appearance-none text-obsidian">
                                     <option>Infrastructure Dev</option>
                                     <option>Bespoke Interior</option>
                                     <option>Consultancy</option>
@@ -605,9 +621,9 @@
                             </div>
                             <div class="group border-b border-obsidian/10 pb-4 focus-within:border-bronze transition-colors">
                                 <label class="text-[9px] uppercase tracking-widest font-black text-obsidian/40">Brief</label>
-                                <textarea rows="2" class="w-full bg-transparent text-lg lg:text-xl font-light outline-none mt-2" placeholder="The vision..."></textarea>
+                                <textarea rows="2" class="w-full bg-transparent text-lg lg:text-xl font-light outline-none mt-2 text-obsidian" placeholder="The vision..."></textarea>
                             </div>
-                            <button class="w-full py-5 bg-obsidian text-stone/90 font-black text-[10px] uppercase tracking-[0.4em] hover:bg-bronze hover:text-white transition-all">Submit Brief</button>
+                            <button class="w-full py-5 bg-obsidian text-stone font-black text-[10px] uppercase tracking-[0.4em] hover:bg-bronze hover:text-white transition-all">Submit Brief</button>
                         </form>
                     </div>
                 </div>
@@ -620,16 +636,16 @@
     <footer class="bg-stone py-16 lg:py-20 border-t border-obsidian/5">
         <div class="container mx-auto px-6 lg:px-16 flex flex-col lg:flex-row justify-between items-center gap-10">
             <div class="flex items-center space-x-2">
-                <span class="text-lg lg:text-xl font-black uppercase">SGK <span class="text-bronze italic font-light">Infra</span></span>
+                <span class="text-lg lg:text-xl font-black uppercase text-obsidian">SGK <span class="text-bronze italic font-light">Infra</span></span>
             </div>
             
-            <div class="flex flex-wrap justify-center gap-8 lg:space-x-12 text-[9px] uppercase tracking-[0.4em] font-black text-obsidian/30">
+            <div class="flex flex-wrap justify-center gap-8 lg:space-x-12 text-[9px] uppercase tracking-[0.4em] font-black text-obsidian/40">
                 <span class="hover:text-bronze cursor-pointer transition-colors">Instagram</span>
                 <span class="hover:text-bronze cursor-pointer transition-colors">LinkedIn</span>
                 <span class="hover:text-bronze cursor-pointer transition-colors">Journal</span>
             </div>
 
-            <p class="text-obsidian/20 text-[8px] uppercase tracking-[0.3em] font-bold">© 2024 Structural Atelier Ltd.</p>
+            <p class="text-obsidian/30 text-[8px] uppercase tracking-[0.3em] font-bold">© 2024 Structural Atelier Ltd.</p>
         </div>
     </footer>
 
@@ -679,7 +695,7 @@
             const logo = document.getElementById('logo-text');
             const navLinks = document.querySelectorAll('.nav-link');
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const darkSections = ['home', 'contact'];
+            const darkSections = ['home', 'contact', 'about'];
 
             if (darkSections.includes(sectionId)) {
                 logo.classList.replace('text-obsidian', 'text-stone');
@@ -719,10 +735,11 @@
             const nav = document.getElementById('navbar');
             const isHome = !document.getElementById('home').classList.contains('hidden-section');
             const isContact = !document.getElementById('contact').classList.contains('hidden-section');
+            const isAbout = !document.getElementById('about').classList.contains('hidden-section');
             
             if (window.scrollY > 100) {
                 nav.classList.add('nav-scrolled');
-            } else if (isHome || isContact) {
+            } else if (isHome || isContact || isAbout) {
                 nav.classList.remove('nav-scrolled');
             }
         });
